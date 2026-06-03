@@ -1,0 +1,55 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+public class StudentGradingSystem {
+   public StudentGradingSystem() {
+   }
+
+   public static void main(String[] var0) {
+      Scanner var1 = new Scanner(System.in);
+      Student[] var2 = new Student[100];
+      int var3 = 0;
+
+      int var4;
+      do {
+         System.out.println("\n------ Student Grading System ------");
+         System.out.println("1. Add Student");
+         System.out.println("2. Display All Students");
+         System.out.println("3. Exit");
+         System.out.print("Enter choice: ");
+         var4 = var1.nextInt();
+         var1.nextLine();
+         switch (var4) {
+            case 1:
+               System.out.print("Enter student name: ");
+               String var5 = var1.nextLine();
+               System.out.print("Enter number of subjects: ");
+               int var6 = var1.nextInt();
+               Student var7 = new Student(var5, var6);
+               var7.inputMarks(var1);
+               var7.calculateAverage();
+               var7.assignGrade();
+               var2[var3] = var7;
+               ++var3;
+               System.out.println("Student added successfully!");
+               break;
+            case 2:
+               if (var3 == 0) {
+                  System.out.println("No students found!");
+               } else {
+                  for(int var8 = 0; var8 < var3; ++var8) {
+                     var2[var8].display();
+                     System.out.println("----------------------");
+                  }
+               }
+               break;
+            case 3:
+               System.out.println("Exiting program...");
+               break;
+            default:
+               System.out.println("Invalid choice!");
+         }
+      } while(var4 != 3);
+
+   }
+}
